@@ -63,7 +63,8 @@ class ImageProcessor(BaseProcessor):
             file_path: Path to image file
 
         Returns:
-            Dictionary containing image metadata
+            Dictionary containing image metadata. May include an 'error'
+            key if metadata extraction fails.
         """
         if not os.path.exists(file_path):
             raise FileNotFoundError(f"File not found: {file_path}")

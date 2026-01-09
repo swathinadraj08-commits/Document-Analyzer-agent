@@ -1,0 +1,13 @@
+# Optional advanced NLP libraries for enhanced analysis
+# These are heavyweight dependencies and not required for basic functionality
+# Install with: pip install -r requirements-optional.txt
+
+# Advanced NLP with spaCy
+spacy==3.7.2
+
+# Transformer models for advanced AI features
+transformers==4.35.2
+torch==2.1.1
+
+# Advanced text extraction
+textract==1.6.5

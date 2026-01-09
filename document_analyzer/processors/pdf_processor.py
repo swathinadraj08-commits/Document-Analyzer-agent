@@ -76,7 +76,8 @@ class PDFProcessor(BaseProcessor):
             file_path: Path to PDF file
 
         Returns:
-            Dictionary containing PDF metadata
+            Dictionary containing PDF metadata. May include an 'error' key
+            if metadata extraction fails.
         """
         if not os.path.exists(file_path):
             raise FileNotFoundError(f"File not found: {file_path}")

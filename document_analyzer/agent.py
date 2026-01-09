@@ -3,12 +3,16 @@ Document Analyzer Agent - Main orchestrator class.
 """
 
 import os
+import logging
 from typing import Dict, Any, Optional, List
 from .processors.pdf_processor import PDFProcessor
 from .processors.word_processor import WordProcessor
 from .processors.image_processor import ImageProcessor
 from .processors import BaseProcessor
 from .analyzers.nlp_analyzer import NLPAnalyzer
+
+# Set up logging
+logger = logging.getLogger(__name__)
 
 
 class DocumentAnalyzerAgent:
@@ -30,17 +34,17 @@ class DocumentAnalyzerAgent:
         try:
             self.processors.append(PDFProcessor())
         except ImportError:
-            print("Warning: PDF processor not available. Install PyPDF2 and pdfplumber.")
+            logger.warning("PDF processor not available. Install PyPDF2 and pdfplumber.")
 
         try:
             self.processors.append(WordProcessor())
         except ImportError:
-            print("Warning: Word processor not available. Install python-docx.")
+            logger.warning("Word processor not available. Install python-docx.")
 
         try:
             self.processors.append(ImageProcessor())
         except ImportError:
-            print("Warning: Image processor not available. Install Pillow and pytesseract.")
+            logger.warning("Image processor not available. Install Pillow and pytesseract.")
 
         if not self.processors:
             raise RuntimeError(

@@ -72,7 +72,8 @@ class WordProcessor(BaseProcessor):
             file_path: Path to Word file
 
         Returns:
-            Dictionary containing Word document metadata
+            Dictionary containing Word document metadata. May include an 'error'
+            key if metadata extraction fails.
         """
         if not os.path.exists(file_path):
             raise FileNotFoundError(f"File not found: {file_path}")

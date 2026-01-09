@@ -48,6 +48,16 @@ Download and install from: https://github.com/UB-Mannheim/tesseract/wiki
 pip install -r requirements.txt
 ```
 
+### Optional: Advanced NLP Libraries
+
+For enhanced analysis capabilities with advanced AI models:
+
+```bash
+pip install -r requirements-optional.txt
+```
+
+Note: The optional requirements include heavyweight libraries (spaCy, transformers, torch) that are not required for basic functionality.
+
 ## Quick Start
 
 ### Basic Usage
