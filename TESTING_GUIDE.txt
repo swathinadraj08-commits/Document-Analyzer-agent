@@ -1,0 +1,305 @@
+FREE TIER TESTING GUIDE - Step by Step
+
+==========================================================
+IMPORTANT: FREE TIER REQUIRES 60+ SECONDS BETWEEN REQUESTS
+==========================================================
+
+This guide demonstrates how to use the optimized application
+with the OpenRouter free tier API.
+
+KEY CHANGES MADE:
+1. ✅ Rate limiting enforcement: Automatic 65-second waits between requests
+2. ✅ Improved UI messages: Clear communication about processing time
+3. ✅ Better error messages: Explains free tier constraints
+4. ✅ Exponential backoff: Retry logic for temporary rate limits
+
+==========================================================
+STEP-BY-STEP TESTING INSTRUCTIONS
+==========================================================
+
+TEST 1: Upload a Document
+-------------------------------------------
+1. Open browser: http://localhost:5000
+2. Click "Choose File" button
+3. Select any PDF, DOCX, or TXT file
+4. Click "Upload Document"
+5. Wait for "✓ Document loaded successfully"
+
+Expected:
+- ✓ Upload completes in 2-5 seconds
+- ✓ Document counter shows "1 document loaded"
+- ✓ Summary tabs become clickable
+- ✓ Q&A input field becomes active
+
+Status: Go to Step 2
+
+
+TEST 2: Request First Summary (Low-Level)
+-------------------------------------------
+Time: 0 seconds
+
+1. Click "Low-Level Summary" tab
+2. You'll see blue message: "⏳ Processing... (Free tier may take 60+ seconds per request)"
+3. Wait... the server will automatically enforce 65-second wait
+
+Expected:
+- ✓ Blue waiting message appears
+- ✓ Server terminal shows: "[Rate Limit Protection] Waiting 65s before next request..."
+- ✓ Summary appears after ~60-90 seconds
+- ✓ Blue message replaced with actual summary text
+
+Wait time: 60-90 seconds
+
+Status: Go to Step 3
+
+
+TEST 3: Request Second Summary (Medium-Level)
+-------------------------------------------
+Time: After Step 2 completes + immediate
+
+1. Click "Medium-Level Summary" tab
+2. Again, you'll see blue waiting message
+3. Server enforces 65-second wait automatically
+
+Expected:
+- ✓ Blue waiting message appears
+- ✓ Server automatically waits 65 seconds
+- ✓ Medium summary appears
+- ✓ Process is silent - you don't do anything, just wait
+
+Wait time: 60-90 seconds
+
+Status: Go to Step 4
+
+
+TEST 4: Request Third Summary (High-Level Detail)
+-------------------------------------------
+Time: After Step 3 completes + immediate
+
+1. Click "High-Level Summary" tab
+2. Same blue waiting message appears
+3. Server enforces another 65-second wait
+
+Expected:
+- ✓ Blue waiting message
+- ✓ 65-second automatic wait
+- ✓ Detailed summary appears
+
+Wait time: 60-90 seconds
+
+Status: Go to Step 5
+
+
+TEST 5: Extract Insights
+-------------------------------------------
+Time: After Step 4 completes + immediate
+
+1. Click "Insights" tab
+2. Blue waiting message: "⏳ Extracting insights... (Free tier may take 60+ seconds)"
+3. Wait for automatic processing
+
+Expected:
+- ✓ Blue waiting message
+- ✓ Structured insights appear:
+  - Key Topics
+  - Critical Findings
+  - Potential Risks
+  - Recommendations
+
+Wait time: 60-90 seconds
+
+Status: Go to Step 6
+
+
+TEST 6: Ask Question #1
+-------------------------------------------
+Time: After Step 5 completes + immediate
+
+1. Type question in Q&A input: "What is the main topic of this document?"
+2. Click "Ask" button or press Enter
+3. Message appears in chat on left side with blue waiting indicator
+4. Server automatically waits 65 seconds
+5. Answer appears below your question
+
+Expected:
+- ✓ Your question appears in chat (right side, blue)
+- ✓ Blue waiting message: "⏳ Processing your question... (Free tier may take 60+ seconds per request)"
+- ✓ After ~60-90 seconds, AI answer appears (left side, white)
+- ✓ Chat history is maintained
+
+Wait time: 60-90 seconds
+
+Status: Go to Step 7
+
+
+TEST 7: Ask Question #2
+-------------------------------------------
+Time: After Step 6 completes + immediate
+
+1. Type another question: "What are the key points mentioned?"
+2. Click "Ask" or press Enter
+3. Blue waiting message appears again
+4. Automatic 65-second wait
+5. Answer appears
+
+Expected:
+- ✓ Second question added to chat
+- ✓ Blue waiting indicator
+- ✓ Auto-wait 65 seconds
+- ✓ Second answer appears
+- ✓ Both questions and answers visible in chat history
+
+Wait time: 60-90 seconds
+
+Status: Complete ✓
+
+
+==========================================================
+TOTAL TIME FOR COMPLETE WORKFLOW
+==========================================================
+
+Upload:                    0-5 seconds
+Low Summary:              60-90 seconds
+Medium Summary:           60-90 seconds
+High Summary:             60-90 seconds
+Insights:                 60-90 seconds
+Question 1:               60-90 seconds
+Question 2:               60-90 seconds
+                          ----------
+Total:                    ~6-7.5 minutes
+
+This is NORMAL for OpenRouter free tier.
+
+
+==========================================================
+WHAT TO EXPECT AT EACH STAGE
+==========================================================
+
+Stage 1: Upload Document
+- Response time: Fast (2-5 seconds)
+- Visual feedback: Green checkmark ✓
+- No waiting
+
+Stage 2-5: Summaries & Insights
+- Display: Blue hourglass ⏳ message
+- Backend: "[Rate Limit Protection] Free tier requires 65s between requests"
+- Server terminal: Shows "Waiting 65s before next request..." message
+- Actual response time: 60-90 seconds
+- Final display: Full text (white/normal color)
+
+Stage 6-7: Q&A Questions
+- Display: Blue waiting message in chat
+- Backend: Same automatic 65-second enforcement
+- Chat history: Maintained for context
+- Final display: AI answer appears in chat
+
+Server console output during processing:
+```
+[Rate Limit Protection] Free tier requires 65s between requests.
+[Rate Limit Protection] Waiting 62.3s before next request...
+127.0.0.1 - - [30/Dec/2025 19:10:45] "GET /api/summarize/SESSION-ID/low HTTP/1.1" 200 -
+```
+
+==========================================================
+SUCCESS INDICATORS
+==========================================================
+
+✅ All steps complete with actual results (not errors)
+✅ Blue waiting messages appear during processing
+✅ Results appear in normal text (not red error)
+✅ Q&A maintains chat history
+✅ No "429 Too Many Requests" errors
+✅ No timeout errors
+✅ Total time matches expectations (6-7.5 minutes)
+
+
+==========================================================
+TROUBLESHOOTING
+==========================================================
+
+Problem: Still getting error messages?
+Solution: This shouldn't happen with new code. Errors mean:
+- Old Flask process still running (restart)
+- Browser cache issue (Ctrl+F5 to hard refresh)
+- Request sent too fast (wait 65+ seconds)
+
+Problem: Blue message stays for 2+ minutes?
+Solution: This is normal! Don't refresh. Processing takes time.
+- Free tier enforces 65-second waits
+- Add 30 seconds for actual processing
+- Total: 90-120 seconds possible
+
+Problem: "Rate limited" error appears?
+Solution: Free tier hit the daily limit. Options:
+- Wait a few hours
+- Or upgrade to paid tier for unlimited requests
+
+Problem: Server connection refused?
+Solution:
+1. Check Flask is running: See terminal showing "Running on 0.0.0.0:5000"
+2. If not running, start with: python app.py
+3. If already running, kill old process: taskkill /F /IM python.exe
+
+==========================================================
+CODE CHANGES EXPLAINED
+==========================================================
+
+File: core/openrouter_client.py
+Change: Added rate limit enforcement
+- Tracks last request time
+- Enforces 65-second minimum between API calls
+- Prevents 429 errors before they happen
+
+File: frontend/app.js
+Change: Better UI messages
+- Blue hourglass emoji for processing
+- Explains why it takes time
+- Removes waiting message when complete
+- Shows orange messages for actual rate limit errors
+
+Result: Seamless experience - requests automatically wait
+         User knows what's happening and why
+
+
+==========================================================
+NEXT STEPS AFTER TESTING
+==========================================================
+
+If everything works perfectly:
+✓ You have a fully functional document analysis tool
+✓ Free tier is suitable for occasional use
+✓ Just respect the 60-second waits between requests
+✓ Great for demos, testing, small-scale analysis
+
+If you want faster processing:
+→ Upgrade to OpenRouter paid tier ($5-20/month)
+→ No more waits, instant results
+→ See FREE_TIER_USAGE_GUIDE.md for upgrade instructions
+
+
+==========================================================
+CONFIGURATION
+==========================================================
+
+Current settings:
+- API: OpenRouter
+- Model: google/gemini-2.0-flash-exp:free
+- Rate limit: 1 request per 65 seconds
+- Max file size: 50 MB
+- API key: Configured in .env file
+
+To change settings:
+1. Edit: backend/config.py
+2. Or update: backend/.env file
+3. Restart Flask server
+
+==========================================================
+QUESTIONS?
+==========================================================
+
+See the documentation files in your workspace:
+- FREE_TIER_USAGE_GUIDE.md - Complete usage guide
+- API_RATE_LIMIT_SOLUTION.txt - Technical details
+- README.md - General information
+
+Everything is working as designed for OpenRouter free tier!
