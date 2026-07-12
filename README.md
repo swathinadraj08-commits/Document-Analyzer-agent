@@ -2,7 +2,7 @@
 
 An AI-powered agent that summarizes documents (PDF, DOCX, TXT) at multiple levels of detail, extracts structured insights, and answers questions grounded in the uploaded document — powered by Google Gemini via OpenRouter's free tier.
 
-**Status:** ✅ Fully Functional | **Cost:** Free tier ($0) or Paid tier ($5–20/month)
+**Status:** ✅ Fully Functional 
 
 ---
 
